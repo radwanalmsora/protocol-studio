@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>ProtocolStudio.Core</AssemblyName>
+    <RootNamespace>ProtocolStudio.Core</RootNamespace>
+    <Description>Protocol Studio core: definition language, validator, packet codec and code generators.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Runtime\ProtocolStudioRuntime.cs" LogicalName="ProtocolStudioRuntime.cs.txt" />
+    <EmbeddedResource Include="Samples\*.pstudio" LogicalName="Sample.%(Filename)%(Extension)" />
+    <InternalsVisibleTo Include="ProtocolStudio.Core.Tests" />
+  </ItemGroup>
+
+</Project>
