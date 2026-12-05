@@ -1,1 +1,73 @@
+name: Build VSIX
 
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  # Unit tests for the protocol engine (parser, codec, generators). Runs on Linux, fast.
+  test:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Test
+        run: dotnet test tests/ProtocolStudio.Core.Tests/ProtocolStudio.Core.Tests.csproj --configuration Release
+
+  # Builds the Visual Studio extension and produces the .vsix file. Needs Windows (MSBuild + WPF).
+  vsix:
+    name: Build .vsix
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Add MSBuild to PATH
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build
+        shell: pwsh
+        run: msbuild src/ProtocolStudio.VS/ProtocolStudio.VS.csproj /restore /p:Configuration=Release /p:DeployExtension=false /v:minimal /nologo
+
+      - name: Collect the .vsix
+        shell: pwsh
+        run: |
+          $vsix = Get-ChildItem -Path src/ProtocolStudio.VS/bin -Recurse -Filter *.vsix | Select-Object -First 1
+          if (-not $vsix) { throw "No .vsix file was produced." }
+          New-Item -ItemType Directory -Force -Path artifacts | Out-Null
+          Copy-Item $vsix.FullName artifacts/ProtocolStudio.vsix
+          Write-Host "Built $($vsix.FullName) ($([math]::Round($vsix.Length / 1KB)) KB)"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ProtocolStudio-vsix
+          path: artifacts/ProtocolStudio.vsix
+          if-no-files-found: error
+
+  # Attaches the .vsix to a GitHub release when you push a tag such as v1.0.0.
+  release:
+    name: Publish release
+    needs: vsix
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ProtocolStudio-vsix
+          path: artifacts
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/ProtocolStudio.vsix
+          generate_release_notes: true
