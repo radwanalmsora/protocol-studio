@@ -1,1 +1,49 @@
+# SensorLink - a small telemetry protocol for an environmental sensor.
+# Open this file in Visual Studio, then use Tools > Protocol Studio.
 
+protocol SensorLink
+version 1
+endian big
+
+enum DeviceMode : u8 {
+  Idle     = 0
+  Sampling = 1
+  Sleep    = 2
+  Fault    = 255
+}
+
+enum CommandCode : u8 {
+  SetMode   = 1
+  Calibrate = 2
+  Reboot    = 3
+}
+
+message Telemetry "Periodic reading sent by the sensor" {
+  sync         u8           const=0xAA
+  msg_id       u8           const=0x10
+  mode         DeviceMode
+  battery_low  bool
+  alarm        bool
+  reserved     u6
+  temperature  i16          scale=0.01 unit="C"  desc="Air temperature"
+  humidity     u16          scale=0.01 unit="%"  desc="Relative humidity"
+  pressure     u32          unit="Pa"
+  seq          u8
+  crc          crc16        from=msg_id
+}
+
+message Command "Request sent by the host" {
+  sync      u8           const=0xAA
+  msg_id    u8           const=0x20
+  command   CommandCode
+  argument  u16
+  crc       crc16        from=msg_id
+}
+
+message Ack "Reply to a command" {
+  sync    u8           const=0xAA
+  msg_id  u8           const=0x30
+  echo    CommandCode
+  result  u8           desc="0 = success"
+  crc     crc8         from=msg_id
+}
