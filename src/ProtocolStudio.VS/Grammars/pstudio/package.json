@@ -1,1 +1,24 @@
-
+{
+  "name": "protocol-studio-language",
+  "displayName": "Protocol Studio definition language",
+  "version": "1.0.0",
+  "publisher": "RadwanAlmsora",
+  "engines": { "vscode": "*" },
+  "contributes": {
+    "languages": [
+      {
+        "id": "pstudio",
+        "aliases": [ "Protocol Studio", "pstudio" ],
+        "extensions": [ ".pstudio" ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "pstudio",
+        "scopeName": "source.pstudio",
+        "path": "./pstudio.tmLanguage.json"
+      }
+    ]
+  }
+}

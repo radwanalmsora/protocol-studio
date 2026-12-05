@@ -1,0 +1,59 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Protocol Studio",
+  "scopeName": "source.pstudio",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#declarations" },
+    { "include": "#strings" },
+    { "include": "#attributes" },
+    { "include": "#types" },
+    { "include": "#constants" },
+    { "include": "#numbers" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.number-sign.pstudio", "match": "#.*$" },
+        { "name": "comment.line.double-slash.pstudio", "match": "//.*$" }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "match": "^\\s*(protocol|enum|message)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.declaration.pstudio" },
+            "2": { "name": "entity.name.type.pstudio" }
+          }
+        },
+        { "name": "keyword.other.pstudio", "match": "^\\s*(version|endian)\\b" }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.pstudio",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [ { "name": "constant.character.escape.pstudio", "match": "\\\\." } ]
+    },
+    "attributes": {
+      "match": "\\b(const|scale|offset|unit|desc|endian|from)(?=\\s*=)",
+      "name": "variable.parameter.attribute.pstudio"
+    },
+    "types": {
+      "name": "storage.type.pstudio",
+      "match": "\\b(?:[ui](?:[1-9]|[1-5][0-9]|6[0-4])|f32|f64|bool|bytes|string|crc8|crc16modbus|crc16|crc32|sum8|xor8)\\b"
+    },
+    "constants": {
+      "name": "constant.language.pstudio",
+      "match": "\\b(true|false|big|little|le|be)\\b"
+    },
+    "numbers": {
+      "patterns": [
+        { "name": "constant.numeric.hex.pstudio", "match": "\\b0[xX][0-9A-Fa-f_]+\\b" },
+        { "name": "constant.numeric.binary.pstudio", "match": "\\b0[bB][01_]+\\b" },
+        { "name": "constant.numeric.decimal.pstudio", "match": "[-+]?\\b\\d[\\d_]*(?:\\.\\d+)?(?:[eE][-+]?\\d+)?\\b" }
+      ]
+    }
+  }
+}
