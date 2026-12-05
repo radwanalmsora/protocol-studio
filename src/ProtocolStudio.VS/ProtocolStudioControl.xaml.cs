@@ -196,7 +196,7 @@ namespace ProtocolStudio.VS
 
             try
             {
-                DTE2 dte = Package.GetGlobalService(typeof(EnvDTE.SDTE)) as DTE2;
+                DTE2 dte = Package.GetGlobalService(typeof(Microsoft.VisualStudio.Shell.Interop.SDTE)) as DTE2;
                 EnvDTE.Document document = dte != null ? dte.ActiveDocument : null;
                 if (document == null)
                 {
@@ -618,7 +618,7 @@ namespace ProtocolStudio.VS
 
             try
             {
-                DTE2 dte = Package.GetGlobalService(typeof(EnvDTE.SDTE)) as DTE2;
+                DTE2 dte = Package.GetGlobalService(typeof(Microsoft.VisualStudio.Shell.Interop.SDTE)) as DTE2;
                 if (dte == null || string.IsNullOrEmpty(_sourcePath)) return;
 
                 EnvDTE.ProjectItem sourceItem = dte.Solution.FindProjectItem(_sourcePath);
@@ -649,7 +649,7 @@ namespace ProtocolStudio.VS
 
             try
             {
-                DTE2 dte = Package.GetGlobalService(typeof(EnvDTE.SDTE)) as DTE2;
+                DTE2 dte = Package.GetGlobalService(typeof(Microsoft.VisualStudio.Shell.Interop.SDTE)) as DTE2;
                 if (dte != null) dte.ItemOperations.OpenFile(path);
             }
             catch
