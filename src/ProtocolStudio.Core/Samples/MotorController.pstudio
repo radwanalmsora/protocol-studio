@@ -1,0 +1,33 @@
+# MotorController - little-endian protocol with bit fields, floats, text and a CRC32.
+
+protocol MotorController
+version 2.1
+endian little
+
+enum MotorState : u4 {
+  Stopped  = 0
+  Starting = 1
+  Running  = 2
+  Braking  = 3
+  Error    = 15
+}
+
+message Status "Cyclic status frame" {
+  header     u16          const=0x4D43
+  state      MotorState
+  direction  u1           desc="0 = forward, 1 = reverse"
+  brake      bool
+  fault      u2
+  rpm        u16          unit="rpm"
+  current    f32          unit="A"
+  serial     string[8]
+  payload    bytes[4]
+  checksum   crc32        from=state
+}
+
+message SetSpeed "Change the target speed" {
+  header      u16   const=0x4D43
+  cmd         u8    const=1
+  target_rpm  u16   unit="rpm"
+  crc         crc8  from=cmd
+}
