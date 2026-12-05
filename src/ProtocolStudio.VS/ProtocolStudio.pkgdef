@@ -1,0 +1,3 @@
+// Registers the Protocol Studio TextMate grammar so .pstudio files get syntax highlighting.
+[$RootKey$\TextMate\Repositories]
+"ProtocolStudio"="$PackageFolder$\Grammars"

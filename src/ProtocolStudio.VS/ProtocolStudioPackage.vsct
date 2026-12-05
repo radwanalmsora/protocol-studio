@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <Extern href="stdidcmd.h" />
+  <Extern href="vsshlids.h" />
+
+  <Commands package="guidProtocolStudioPackage">
+
+    <Menus>
+      <Menu guid="guidProtocolStudioCmdSet" id="ProtocolStudioMenu" priority="0x0700" type="Menu">
+        <Parent guid="guidProtocolStudioCmdSet" id="ToolsMenuGroup" />
+        <Strings>
+          <ButtonText>Protocol Studio</ButtonText>
+          <CommandName>Protocol Studio</CommandName>
+        </Strings>
+      </Menu>
+    </Menus>
+
+    <Groups>
+      <Group guid="guidProtocolStudioCmdSet" id="ToolsMenuGroup" priority="0x0600">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_MENU_TOOLS" />
+      </Group>
+      <Group guid="guidProtocolStudioCmdSet" id="MenuItemsGroup" priority="0x0100">
+        <Parent guid="guidProtocolStudioCmdSet" id="ProtocolStudioMenu" />
+      </Group>
+    </Groups>
+
+    <Buttons>
+      <Button guid="guidProtocolStudioCmdSet" id="OpenToolWindowCommandId" priority="0x0100" type="Button">
+        <Parent guid="guidProtocolStudioCmdSet" id="MenuItemsGroup" />
+        <Strings>
+          <ButtonText>Open Protocol Studio</ButtonText>
+          <CommandName>ProtocolStudio.Open</CommandName>
+        </Strings>
+      </Button>
+      <Button guid="guidProtocolStudioCmdSet" id="GenerateActiveDocumentCommandId" priority="0x0200" type="Button">
+        <Parent guid="guidProtocolStudioCmdSet" id="MenuItemsGroup" />
+        <Strings>
+          <ButtonText>Generate C# from Active Document</ButtonText>
+          <CommandName>ProtocolStudio.GenerateFromActiveDocument</CommandName>
+        </Strings>
+      </Button>
+    </Buttons>
+
+  </Commands>
+
+  <Symbols>
+    <GuidSymbol name="guidProtocolStudioPackage" value="{4b27bb39-e0fb-40d5-9888-eaa52ae50d0d}" />
+
+    <GuidSymbol name="guidProtocolStudioCmdSet" value="{d15000f7-d8c8-4c45-9005-34f3fd8a3136}">
+      <IDSymbol name="ToolsMenuGroup" value="0x1010" />
+      <IDSymbol name="ProtocolStudioMenu" value="0x1020" />
+      <IDSymbol name="MenuItemsGroup" value="0x1030" />
+      <IDSymbol name="OpenToolWindowCommandId" value="0x0100" />
+      <IDSymbol name="GenerateActiveDocumentCommandId" value="0x0101" />
+    </GuidSymbol>
+  </Symbols>
+
+</CommandTable>
