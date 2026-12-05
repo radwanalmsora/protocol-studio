@@ -1,0 +1,34 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ProtocolStudio.Core", "src\ProtocolStudio.Core\ProtocolStudio.Core.csproj", "{92D27458-B3F4-45A2-A5C6-09EB983B9459}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProtocolStudio.VS", "src\ProtocolStudio.VS\ProtocolStudio.VS.csproj", "{B12A8B90-FF3C-4E03-83DB-3EF76257A9EC}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ProtocolStudio.Core.Tests", "tests\ProtocolStudio.Core.Tests\ProtocolStudio.Core.Tests.csproj", "{2FA32F2C-253F-40AA-8446-E5D3A574D0DF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{92D27458-B3F4-45A2-A5C6-09EB983B9459}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{92D27458-B3F4-45A2-A5C6-09EB983B9459}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{92D27458-B3F4-45A2-A5C6-09EB983B9459}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{92D27458-B3F4-45A2-A5C6-09EB983B9459}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B12A8B90-FF3C-4E03-83DB-3EF76257A9EC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B12A8B90-FF3C-4E03-83DB-3EF76257A9EC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B12A8B90-FF3C-4E03-83DB-3EF76257A9EC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B12A8B90-FF3C-4E03-83DB-3EF76257A9EC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2FA32F2C-253F-40AA-8446-E5D3A574D0DF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2FA32F2C-253F-40AA-8446-E5D3A574D0DF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2FA32F2C-253F-40AA-8446-E5D3A574D0DF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2FA32F2C-253F-40AA-8446-E5D3A574D0DF}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

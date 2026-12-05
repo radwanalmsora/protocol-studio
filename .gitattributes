@@ -1,0 +1,5 @@
+* text=auto
+*.cs text eol=crlf
+*.pstudio text eol=lf
+*.png binary
+*.vsix binary
